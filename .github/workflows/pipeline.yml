@@ -27,7 +27,7 @@ jobs:
     name: "0b. Enforce Branch Protection"
     needs: secrets
     if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
-    uses: ./.github/workflows/enforce-protection.yml
+    uses: ./.github/workflows/enforce-protection.yml # ← adding reusable workflow support
     secrets: inherit
     permissions:
       contents: read
@@ -77,7 +77,7 @@ jobs:
       CHEF_LICENSE_KEY: ${{ secrets.CHEF_LICENSE_KEY }}
 
   # =================================================
-  # Stage 9a-i: Docker Install (Pure)
+  # Stage 9a-i: Docker Install (Pure) Pre-hardening
   # =================================================
   docker-install:
     name: "9a-i. Docker Install (Pure)"
