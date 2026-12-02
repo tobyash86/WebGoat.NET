@@ -80,7 +80,7 @@ jobs:
   # Stage 9a-i: Docker Install (Pure) Pre-hardening
   # =================================================
   docker-install:
-    name: "9a-i. Docker Install (Pure)"
+    name: "9a-i. Docker Install (pre-hardened docker)"
     needs: [infrastructure-hardening]
     if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
     uses: ./.github/workflows/docker-install.yml
